@@ -391,6 +391,23 @@
             gap: 3rem;
         }
         
+        #contact-form :is(input, textarea, button) {
+            width: 100%;
+            min-height: 44px;
+            font: inherit;
+        }
+
+        #contact-form button {
+            padding-inline: clamp(0.5rem, 3vw, 1.5rem);
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        #contact-form :is(input, textarea) {
+            padding: 0.5rem;
+            border: 1px solid var(--gray-color);
+            border-radius: 4px;
+        }
+
         .contact-info {
             margin-bottom: 2rem;
         }
@@ -730,20 +747,20 @@
                         <p id="contact-draft-help">This prepares a draft for your email app. The site does not send or save the message.</p>
                         <div style="margin-bottom: 1rem;">
                             <label for="name" style="display: block; margin-bottom: 0.5rem;">Name</label>
-                            <input type="text" id="name" name="name" required style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;">
+                            <input type="text" id="name" name="name" required>
                         </div>
                         
                         <div style="margin-bottom: 1rem;">
                             <label for="email" style="display: block; margin-bottom: 0.5rem;">Email</label>
-                            <input type="email" id="email" name="email" required style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;">
+                            <input type="email" id="email" name="email" required>
                         </div>
                         
                         <div style="margin-bottom: 1rem;">
                             <label for="message" style="display: block; margin-bottom: 0.5rem;">Message</label>
-                            <textarea id="message" name="message" required rows="5" style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;"></textarea>
+                            <textarea id="message" name="message" required rows="5"></textarea>
                         </div>
                         
-                        <button type="submit" class="btn" style="width: 100%;">Prepare email draft</button>
+                        <button type="submit" class="btn">Prepare email draft</button>
                         <p id="contact-draft-status" role="status"></p>
                         <a id="contact-draft-link" hidden>Open email draft</a>
                     </form>
