@@ -256,7 +256,8 @@
         /* About Section */
         .about-container {
             display: grid;
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            overflow-wrap: anywhere;
             gap: 3rem;
             align-items: center;
         }
@@ -385,7 +386,8 @@
         /* Contact Section */
         .contact-container {
             display: grid;
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            overflow-wrap: anywhere;
             gap: 3rem;
         }
         
@@ -491,7 +493,7 @@
 
             .about-container,
             .contact-container {
-                grid-template-columns: 1fr;
+                grid-template-columns: minmax(0, 1fr);
             }
             
             .hero {
