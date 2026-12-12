@@ -199,29 +199,41 @@
         
         .social-links {
             display: flex;
-            gap: 1rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
             margin-top: 1.5rem;
         }
-        
+
+        .hero .social-links {
+            justify-content: center;
+        }
+
         .social-links a {
-            display: flex;
+            display: inline-flex;
             align-items: center;
             justify-content: center;
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
+            min-height: 44px;
+            min-width: 44px;
+            padding: 0.375rem 0.75rem;
+            border: 1px solid #c6d0db;
+            border-radius: 999px;
             background-color: white;
             color: var(--dark-color);
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-            transition: var(--transition);
+            font-weight: 600;
+            text-decoration: underline;
+            text-underline-offset: 0.15em;
+            transition: background-color 0.2s;
         }
-        
+
         .social-links a:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
-            color: var(--primary-color);
+            background-color: #edf4ff;
         }
-        
+
+        .social-links a:focus-visible {
+            outline: 2px solid #164583;
+            outline-offset: 2px;
+        }
+
         /* About Section */
         .about-container {
             display: grid;
@@ -490,11 +502,11 @@
             <p class="tagline">AI & ML | Student | Developer</p>
             <p>Third-year diploma student in AI & ML at the Govt. Institute of Electronics.<br>
                 Based in Secunderabad, India. <span style="color: var(--gray-color);">(Pronouns: he/him)</span></p>
-            <div class="social-links">
-                <a href="https://github.com/ysathyasai" target="_blank"><i class="fab fa-github"></i></a>
-                <a href="https://medium.com/@ysathyasai" target="_blank"><i class="fab fa-medium"></i></a>
-                <a href="https://kaggle.com/yejjusathyasai" target="_blank"><i class="fab fa-kaggle"></i></a>
-                <a href="https://x.com/ysathyasai" target="_blank"><i class="fab fa-x-twitter"></i></a>
+            <div class="social-links" role="group" aria-label="Profiles">
+                <a href="https://github.com/ysathyasai" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://medium.com/@ysathyasai" target="_blank" rel="noopener noreferrer">Medium</a>
+                <a href="https://kaggle.com/yejjusathyasai" target="_blank" rel="noopener noreferrer">Kaggle</a>
+                <a href="https://x.com/ysathyasai" target="_blank" rel="noopener noreferrer">X</a>
             </div>
         </div>
     </section>
@@ -659,11 +671,11 @@
                             <a href="mailto:ysathyasai.dev@gmail.com">ysathyasai.dev@gmail.com</a>
                         </div>
                         
-                        <div class="social-links" style="margin-top: 2rem;">
-                            <a href="https://github.com/ysathyasai" target="_blank"><i class="fab fa-github"></i></a>
-                            <a href="https://medium.com/@ysathyasai" target="_blank"><i class="fab fa-medium"></i></a>
-                            <a href="https://kaggle.com/yejjusathyasai" target="_blank"><i class="fab fa-kaggle"></i></a>
-                            <a href="https://x.com/ysathyasai" target="_blank"><i class="fab fa-x-twitter"></i></a>
+                        <div class="social-links" role="group" aria-label="Contact profiles" style="margin-top: 2rem;">
+                            <a href="https://github.com/ysathyasai" target="_blank" rel="noopener noreferrer">GitHub</a>
+                            <a href="https://medium.com/@ysathyasai" target="_blank" rel="noopener noreferrer">Medium</a>
+                            <a href="https://kaggle.com/yejjusathyasai" target="_blank" rel="noopener noreferrer">Kaggle</a>
+                            <a href="https://x.com/ysathyasai" target="_blank" rel="noopener noreferrer">X</a>
                         </div>
                     </div>
                 </div>
