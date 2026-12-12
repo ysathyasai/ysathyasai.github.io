@@ -83,6 +83,25 @@
             html { scroll-behavior: smooth; }
         }
 
+        .skip-link {
+            position: fixed;
+            top: 0.75rem;
+            left: 0.75rem;
+            z-index: 200;
+            padding: 0.75rem 1rem;
+            border-radius: 4px;
+            background: var(--dark-color);
+            color: white;
+            transform: translateY(-200%);
+            transition: none;
+        }
+
+        .skip-link:focus {
+            transform: none;
+            outline: 3px solid white;
+            outline-offset: 2px;
+        }
+
         /* Header & Navigation */
         header {
             background-color: white;
@@ -442,6 +461,7 @@
     </style>
 </head>
 <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <!-- Header & Navigation -->
     <header>
         <nav class="nav-container" aria-label="Main navigation">
@@ -459,6 +479,7 @@
         </nav>
     </header>
 
+    <main id="main-content" tabindex="-1">
     <!-- Hero Section -->
     <section id="home" class="hero">
         <div class="profile-img">
@@ -673,6 +694,8 @@
             </div>
         </div>
     </section>
+
+    </main>
 
     <!-- Footer -->
     <footer>
