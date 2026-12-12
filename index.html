@@ -101,6 +101,20 @@
             html { scroll-behavior: smooth; }
         }
 
+        :is(a, button, input, textarea):focus-visible {
+            outline: 3px solid #164583;
+            outline-offset: 2px;
+            box-shadow: 0 0 0 2px white;
+            transition: none;
+        }
+
+        @media (forced-colors: active) {
+            :is(a, button, input, textarea):focus-visible {
+                outline-color: Highlight;
+                box-shadow: none;
+            }
+        }
+
         .skip-link {
             position: fixed;
             top: 0.75rem;
@@ -116,8 +130,6 @@
 
         .skip-link:focus {
             transform: none;
-            outline: 3px solid white;
-            outline-offset: 2px;
         }
 
         /* Header & Navigation */
@@ -171,12 +183,6 @@
         .hamburger[hidden],
         .nav-links[hidden] {
             display: none;
-        }
-
-        .hamburger:focus-visible,
-        .nav-links a:focus-visible {
-            outline: 2px solid var(--primary-color);
-            outline-offset: 3px;
         }
 
         /* Hero Section */
@@ -245,11 +251,6 @@
 
         .social-links a:hover {
             background-color: #edf4ff;
-        }
-
-        .social-links a:focus-visible {
-            outline: 2px solid #164583;
-            outline-offset: 2px;
         }
 
         /* About Section */
