@@ -123,6 +123,17 @@
             font-size: 1.5rem;
         }
         
+        .hamburger[hidden],
+        .nav-links[hidden] {
+            display: none;
+        }
+
+        .hamburger:focus-visible,
+        .nav-links a:focus-visible {
+            outline: 2px solid var(--primary-color);
+            outline-offset: 3px;
+        }
+
         /* Hero Section */
         .hero {
             display: flex;
@@ -350,33 +361,61 @@
         
         /* Media Queries */
         @media (max-width: 768px) {
+            .nav-container {
+                position: relative;
+                flex-wrap: wrap;
+                gap: 0.5rem;
+                padding: 0.75rem 1rem;
+            }
+
             .nav-links {
-                position: fixed;
-                top: 60px;
+                flex: 1 0 100%;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 0.25rem 0.75rem;
+            }
+
+            .nav-links li {
+                margin: 0;
+            }
+
+            .nav-links a {
+                display: inline-flex;
+                min-height: 44px;
+                align-items: center;
+            }
+
+            .nav-container[data-menu-ready] .nav-links {
+                position: absolute;
+                top: 100%;
                 left: 0;
                 right: 0;
                 flex-direction: column;
+                align-items: stretch;
+                gap: 0;
+                padding: 0.5rem 1rem;
                 background-color: white;
                 box-shadow: 0 10px 10px rgba(0, 0, 0, 0.1);
-                padding: 1rem 0;
-                clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
-                transition: var(--transition);
+                max-height: 65vh;
+                overflow-y: auto;
             }
-            
-            .nav-links.show {
-                clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+
+            .nav-container[data-menu-ready] .nav-links a {
+                display: flex;
+                justify-content: center;
             }
-            
-            .nav-links li {
-                margin: 0;
-                text-align: center;
-                padding: 0.5rem 0;
+
+            .hamburger:not([hidden]) {
+                display: inline-flex;
+                min-height: 44px;
+                align-items: center;
+                padding: 0.25rem 0.75rem;
+                border: 1px solid currentColor;
+                border-radius: 4px;
+                background: white;
+                color: var(--dark-color);
             }
-            
-            .hamburger {
-                display: block;
-            }
-            
+
             .about-container,
             .contact-container {
                 grid-template-columns: 1fr;
@@ -395,10 +434,10 @@
 <body>
     <!-- Header & Navigation -->
     <header>
-        <div class="nav-container">
+        <nav class="nav-container" aria-label="Main navigation">
             <a href="#home" class="logo">Y. Sathya Sai</a>
-            <button class="hamburger" id="hamburger">
-                <i class="fas fa-bars"></i>
+            <button class="hamburger" id="hamburger" type="button" aria-controls="navLinks" aria-expanded="false" hidden>
+                Menu
             </button>
             <ul class="nav-links" id="navLinks">
                 <li><a href="#home" class="active">Home</a></li>
@@ -407,7 +446,7 @@
                 <li><a href="#blog">Blog</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
-        </div>
+        </nav>
     </header>
 
     <!-- Hero Section -->
@@ -633,14 +672,10 @@
     </footer>
 
     <script src="contact.js" defer></script>
+    <script src="navigation.js" defer></script>
 
     <!-- JavaScript -->
     <script>
-        // Hamburger menu toggle
-        document.getElementById('hamburger').addEventListener('click', function() {
-            document.getElementById('navLinks').classList.toggle('show');
-        });
-        
         // Smooth scrolling for navigation links
         document.querySelectorAll('header a').forEach(anchor => {
             anchor.addEventListener('click', function(e) {
@@ -653,9 +688,6 @@
                     top: targetSection.offsetTop - 70,
                     behavior: 'smooth'
                 });
-                
-                // Close mobile menu if open
-                document.getElementById('navLinks').classList.remove('show');
                 
                 // Update active link
                 document.querySelectorAll('header a').forEach(link => {
