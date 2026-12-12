@@ -599,23 +599,26 @@
                 </div>
                 
                 <div>
-                    <form id="contact-form">
+                    <form id="contact-form" method="post" aria-describedby="contact-draft-help" hidden>
+                        <p id="contact-draft-help">This prepares a draft for your email app. The site does not send or save the message.</p>
                         <div style="margin-bottom: 1rem;">
                             <label for="name" style="display: block; margin-bottom: 0.5rem;">Name</label>
-                            <input type="text" id="name" name="name" style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;">
+                            <input type="text" id="name" name="name" required style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;">
                         </div>
                         
                         <div style="margin-bottom: 1rem;">
                             <label for="email" style="display: block; margin-bottom: 0.5rem;">Email</label>
-                            <input type="email" id="email" name="email" style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;">
+                            <input type="email" id="email" name="email" required style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;">
                         </div>
                         
                         <div style="margin-bottom: 1rem;">
                             <label for="message" style="display: block; margin-bottom: 0.5rem;">Message</label>
-                            <textarea id="message" name="message" rows="5" style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;"></textarea>
+                            <textarea id="message" name="message" required rows="5" style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;"></textarea>
                         </div>
                         
-                        <button type="submit" class="btn" style="width: 100%;">Send Message</button>
+                        <button type="submit" class="btn" style="width: 100%;">Prepare email draft</button>
+                        <p id="contact-draft-status" role="status"></p>
+                        <a id="contact-draft-link" hidden>Open email draft</a>
                     </form>
                 </div>
             </div>
@@ -628,6 +631,8 @@
             <p>&copy; 2025 Y. Sathya Sai. All rights reserved.</p>
         </div>
     </footer>
+
+    <script src="contact.js" defer></script>
 
     <!-- JavaScript -->
     <script>
@@ -684,12 +689,6 @@
             });
         });
         
-        // Contact form submission (placeholder)
-        document.getElementById('contact-form').addEventListener('submit', function(e) {
-            e.preventDefault();
-            alert('Thank you for your message! This is a demo site, so the form submission is not actually processed.');
-            this.reset();
-        });
     </script>
 </body>
 </html>
