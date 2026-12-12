@@ -285,17 +285,29 @@
             margin-top: 2rem;
         }
         
-        .project-card {
+        .project-card,
+        .blog-card {
             background-color: white;
             border-radius: 8px;
             overflow: hidden;
             box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-            transition: var(--transition);
         }
-        
-        .project-card:hover {
-            transform: translateY(-5px);
+
+        .project-card:hover,
+        .blog-card:hover {
             box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            .project-card,
+            .blog-card {
+                transition: transform 0.3s ease, box-shadow 0.3s ease;
+            }
+
+            .project-card:hover,
+            .blog-card:hover {
+                transform: translateY(-5px);
+            }
         }
         
         .project-img {
@@ -344,18 +356,6 @@
             margin-top: 2rem;
         }
         
-        .blog-card {
-            background-color: white;
-            border-radius: 8px;
-            overflow: hidden;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-            transition: var(--transition);
-        }
-        
-        .blog-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
-        }
         
         .blog-img {
             height: 160px;
