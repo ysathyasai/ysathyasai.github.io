@@ -4,10 +4,17 @@
     const status = document.getElementById('contact-draft-status');
     if (!form || !draft || !status) return;
 
-    form.addEventListener('input', () => {
+    const messageLabels = {name: 'name', email: 'email address', message: 'message'};
+    let invalidField = null;
+
+    form.addEventListener('input', event => {
+        if (event.target === invalidField) {
+            invalidField.removeAttribute('aria-invalid');
+            invalidField = null;
+        }
         draft.hidden = true;
         draft.removeAttribute('href');
-        status.textContent = '';
+        if (!invalidField) status.textContent = '';
     });
     form.addEventListener('submit', event => {
         event.preventDefault();
@@ -15,8 +22,16 @@
         const name = data.get('name').trim().replace(/[\r\n]+/g, ' ');
         const email = data.get('email').trim();
         const message = data.get('message').trim();
-        if (!name || !email || !message) {
-            status.textContent = 'Enter a name, email and message before preparing a draft.';
+        const missing = !name ? 'name' : !email ? 'email' : !message ? 'message' : null;
+        if (invalidField) {
+            invalidField.removeAttribute('aria-invalid');
+            invalidField = null;
+        }
+        if (missing) {
+            invalidField = form.elements.namedItem(missing);
+            invalidField.setAttribute('aria-invalid', 'true');
+            status.textContent = 'Enter your ' + messageLabels[missing] + ' before preparing a draft.';
+            invalidField.focus();
             return;
         }
         const subject = encodeURIComponent('Portfolio message from ' + name);
