@@ -1,20 +1,60 @@
 import assert from 'node:assert/strict'
-import {readFileSync, statSync} from 'node:fs'
+import {readFileSync, readdirSync} from 'node:fs'
 import test from 'node:test'
 
 const root = new URL('../', import.meta.url)
 const html = readFileSync(new URL('index.html', root), 'utf8')
 
-// A source check for this hand-authored page's quoted attributes. It does not
-// replace a browser DOM or a full HTML validator.
+// Small source scanner for the quoted attributes used by this page. It
+// deliberately leaves full HTML validation to a real parser.
 function elements(source) {
-    const markup = source.replace(/<!--[\s\S]*?-->/g, '')
-        .replace(/(<(?:script|style)\b[^>]*>)[\s\S]*?(<\/(?:script|style)>)/gi, '$1$2')
-    return [...markup.matchAll(/<([a-z][\w-]*)\b((?:"[^"]*"|'[^']*'|[^"'<>])*)>/gi)].map(([,tag,body]) => ({
-        tag: tag.toLowerCase(),
-        attrs: Object.fromEntries([...body.matchAll(/\s([\w:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/g)]
-            .map(([,key,double,single]) => [key.toLowerCase(), double ?? single]))
-    }))
+    const lower = source.toLowerCase()
+    const records = []
+    const space = ch => ch === ' ' || ch === '\t' || ch === '\r' || ch === '\n'
+    const word = ch => ch !== undefined && /[a-z0-9_:-]/i.test(ch)
+    let pos = 0
+    while (pos < source.length) {
+        if (source[pos++] !== '<') continue
+        if (source.startsWith('!--', pos)) {
+            const end = source.indexOf('-->', pos + 3)
+            pos = end === -1 ? source.length : end + 3
+            continue
+        }
+        if (!word(source[pos])) continue
+        const tagStart = pos
+        while (word(source[pos])) pos++
+        const tag = lower.slice(tagStart, pos)
+        const attrs = Object.create(null)
+        while (pos < source.length && source[pos] !== '>') {
+            if (!word(source[pos])) {
+                pos++
+                continue
+            }
+            const keyStart = pos
+            while (word(source[pos])) pos++
+            const key = lower.slice(keyStart, pos)
+            while (space(source[pos])) pos++
+            if (source[pos] !== '=') continue
+            pos++
+            while (space(source[pos])) pos++
+            const quote = source[pos]
+            if (quote !== '"' && quote !== "'") {
+                while (pos < source.length && !space(source[pos]) && source[pos] !== '>') pos++
+                continue
+            }
+            const valueStart = ++pos
+            while (pos < source.length && source[pos] !== quote) pos++
+            attrs[key] = source.slice(valueStart, pos)
+            pos++
+        }
+        records.push({tag,attrs})
+        pos++
+        if (tag === 'script' || tag === 'style') {
+            const end = lower.indexOf('</' + tag + '>', pos)
+            pos = end === -1 ? source.length : end + tag.length + 3
+        }
+    }
+    return records
 }
 
 function badReferences(records) {
@@ -29,7 +69,7 @@ function badReferences(records) {
         const references = ['for','aria-controls','aria-describedby','aria-labelledby']
             .flatMap(name => attrs[name] ? attrs[name].trim().split(/\s+/).map(id => [name,id]) : [])
         if (['a','use'].includes(tag) && attrs.href?.startsWith('#')) {
-            references.push(['href',decodeURIComponent(attrs.href.slice(1))])
+            references.push(['href',attrs.href.slice(1)])
         }
         for (const [name,id] of references) {
             if (!ids.has(id)) errors.push(name + ' references missing id: ' + id)
@@ -58,8 +98,7 @@ test('Portfolio anchors, form labels and ARIA references point to unique IDs', (
 test('Each portfolio script resolves to a local source file', () => {
     const scripts = elements(html).filter(({tag,attrs}) => tag === 'script' && attrs.src)
     assert.ok(scripts.length >= 4)
-    for (const {attrs: {src}} of scripts) {
-        assert.match(src, /^[\w-]+\.js$/)
-        assert.ok(statSync(new URL(src, root)).isFile(), src)
-    }
+    const localScripts = new Set(readdirSync(root, {withFileTypes:true})
+        .filter(entry => entry.isFile() && entry.name.endsWith('.js')).map(entry => entry.name))
+    for (const {attrs: {src}} of scripts) assert.ok(localScripts.has(src), src)
 })
