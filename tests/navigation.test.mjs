@@ -4,11 +4,11 @@ import test from 'node:test'
 import vm from 'node:vm'
 
 const read = file => readFileSync(new URL('../' + file, import.meta.url), 'utf8')
-test('Mobile menu initializes closed, restores focus on Escape, and resets across breakpoints', () => {
-    const navEvents = {}, toggleEvents = {}, attributes = {}
+function fixture() {
+    const navEvents = {}, toggleEvents = {}, documentEvents = {}, attributes = {}
     let onResize
-    const document = {activeElement:null}
-    const nav = {addEventListener: (type, callback) => navEvents[type] = callback, setAttribute() {}}
+    const document = {activeElement:null, addEventListener: (type, callback) => documentEvents[type] = callback}
+    const nav = {contains: el => el === toggle || el === link, addEventListener: (type, callback) => navEvents[type] = callback, setAttribute() {}}
     const toggle = {
         closest: () => nav,
         addEventListener: (type, callback) => toggleEvents[type] = callback,
@@ -20,6 +20,11 @@ test('Mobile menu initializes closed, restores focus on Escape, and resets acros
     document.getElementById = id => id === 'hamburger' ? toggle : links
     const motion = {matches: true, addEventListener: (name, callback) => onResize = callback}
     vm.runInNewContext(read('navigation.js'), {document, matchMedia: () => motion})
+    return {navEvents, toggleEvents, documentEvents, attributes, document, toggle, link, links, motion, onResize}
+}
+
+test('Mobile menu initializes closed, restores focus on Escape, and resets across breakpoints', () => {
+    const {navEvents, toggleEvents, attributes, document, toggle, link, links, motion, onResize} = fixture()
     assert.equal(links.hidden, true)
     assert.equal(attributes['aria-expanded'], 'false')
     toggleEvents.click()
@@ -45,4 +50,18 @@ test('Mobile menu initializes closed, restores focus on Escape, and resets acros
     assert.match(html, /aria-controls="navLinks" aria-expanded="false" hidden>\s*Menu/)
     assert.doesNotMatch(html, /id="navLinks"[^>]*\bhidden/)
     assert.match(html, /\.nav-links\[hidden\]\s*\{\s*display: none;/)
+})
+
+test('The mobile menu closes when focus leaves navigation without stealing focus', () => {
+    const {toggleEvents, documentEvents, attributes, document, link, links} = fixture()
+    toggleEvents.click()
+    link.focus()
+    documentEvents.focusin({target:link})
+    assert.equal(links.hidden, false)
+    const next = {}
+    document.activeElement = next
+    documentEvents.focusin({target:next})
+    assert.equal(links.hidden, true)
+    assert.equal(attributes['aria-expanded'], 'false')
+    assert.equal(document.activeElement, next)
 })

@@ -22,6 +22,9 @@
         open = !open;
         render();
     });
+    document.addEventListener('focusin', event => {
+        if (open && !nav.contains(event.target)) close(false);
+    });
     nav.addEventListener('keydown', event => {
         if (event.key !== 'Escape' || !open) return;
         event.preventDefault();
